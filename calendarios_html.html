@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendarios de Turnos - Agosto a Diciembre 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .month-container {
+            margin-bottom: 50px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .month-title {
+            font-size: 2em;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .month-icon {
+            font-size: 1.2em;
+        }
+
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .calendar-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        .calendar-table td {
+            border: 1px solid #e9ecef;
+            padding: 12px 8px;
+            vertical-align: top;
+            height: 120px;
+            width: 14.28%;
+            position: relative;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-table td:hover {
+            background: #f8f9ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .date-number {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .employee {
+            display: block;
+            font-size: 0.75em;
+            margin: 2px 0;
+            padding: 2px 6px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .employee.luisa {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .employee.nathalia {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .employee.carolina {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .employee.claudia {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .employee.no-work {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #721c24;
+            font-weight: 600;
+        }
+
+        .weekend {
+            background: #f8f9fa !important;
+            color: #6c757d;
+        }
+
+        .festivo {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%) !important;
+            color: #721c24;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .festivo .date-number {
+            color: #721c24;
+        }
+
+        .festivo-text {
+            font-size: 0.7em;
+            font-style: italic;
+            margin-top: 5px;
+            line-height: 1.2;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .summary h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .summary-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .legend h4 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 10px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .month-container {
+                page-break-after: always;
+            }
+            
+            .calendar-table td {
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 15px;
+            }
+            
+            .calendar-table td {
+                height: 100px;
+                padding: 8px 4px;
+            }
+            
+            .employee {
+                font-size: 0.65em;
+                padding: 1px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📅 Calendarios de Turnos Rotativos</h1>
+            <p>Agosto - Diciembre 2025 | Luisa, Nathalia, Carolina y Claudia</p>
+        </div>
+
+        <div class="content">
+            <!-- AGOSTO 2025 -->
+            <div class="month-container">
+                <h2 class="month-title">
+                    <span class="month-icon">🌻</span>
+                    AGOSTO 2025
+                </h2>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Lunes</th>
+                            <th>Martes</th>
+                            <th>Miércoles</th>
+                            <th>Jueves</th>
+                            <th>Viernes</th>
+                            <th>Sábado</th>
+                            <th>Domingo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td><div class="date-number">1</div><div style="text-align: center; color: #6c757d;">No laborable</div></td>
+                            <td class="weekend"><div class="date-number">2</div></td>
+                            <td class="weekend"><div class="date-number">3</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="date-number">4</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee no-work">Claudia No trabaja</span>
+                            </td>
+                            <td>
+                                <div class="date-number">5</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">6</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">7</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">8</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">9</div></td>
+                            <td class="weekend"><div class="date-number">10</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="date-number">11</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee no-work">Carolina No trabaja</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">12</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">13</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">14</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">15</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">16</div></td>
+                            <td class="weekend"><div class="date-number">17</div></td>
+                        </tr>
+                        <tr>
+                            <td class="festivo">
+                                <div class="date-number">18</div>
+                                <div class="festivo-text">FESTIVO<br>Asunción de la Virgen</div>
+                            </td>
+                            <td>
+                                <div class="date-number">19</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee no-work">Nathalia No trabaja</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">20</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">21</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">22</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">23</div></td>
+                            <td class="weekend"><div class="date-number">24</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="date-number">25</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">26</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">27</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">28</div>
+                                <span class="employee no-work">Luisa No trabaja</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">29</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">30</div></td>
+                            <td class="weekend"><div class="date-number">31</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SEPTIEMBRE 2025 -->
+            <div class="month-container">
+                <h2 class="month-title">
+                    <span class="month-icon">🍂</span>
+                    SEPTIEMBRE 2025
+                </h2>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Lunes</th>
+                            <th>Martes</th>
+                            <th>Miércoles</th>
+                            <th>Jueves</th>
+                            <th>Viernes</th>
+                            <th>Sábado</th>
+                            <th>Domingo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="date-number">1</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">2</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee no-work">Claudia No trabaja</span>
+                            </td>
+                            <td>
+                                <div class="date-number">3</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">4</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">5</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">6</div></td>
+                            <td class="weekend"><div class="date-number">7</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="date-number">8</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">9</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">10</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee no-work">Carolina No trabaja</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">11</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">12</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">13</div></td>
+                            <td class="weekend"><div class="date-number">14</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="date-number">15</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">16</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">17</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">18</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee no-work">Nathalia No trabaja</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">19</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">20</div></td>
+                            <td class="weekend"><div class="date-number">21</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="date-number">22</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">23</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">24</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">25</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">26</div>
+                                <span class="employee no-work">Luisa No trabaja</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td class="weekend"><div class="date-number">27</div></td>
+                            <td class="weekend"><div class="date-number">28</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="date-number">29</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td>
+                                <div class="date-number">30</div>
+                                <span class="employee luisa">Luisa ✅</span>
+                                <span class="employee nathalia">Nathalia ✅</span>
+                                <span class="employee carolina">Carolina ✅</span>
+                                <span class="employee claudia">Claudia ✅</span>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td class="weekend"><div class="date-number">4</div></td>
+                            <td class="weekend"><div class="date-number">5</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- OCTUBRE 2025 -->
+            <div class="month-container">
+                <h2 class="month-title">
+                    <span class="month-icon">🍁</span>
+                    OCTUBRE 2025
+                </h2>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>Lunes</th>
+                            <th>Martes</th>
+                            <th>Miércoles</th>
+                            <th>Jueves</th>
+                            <th>Viernes</th>
+                            <th>Sábado</th>
+                            <th>Domingo</th>
+                        </tr>
+                    </thead>
+                    <tbody
